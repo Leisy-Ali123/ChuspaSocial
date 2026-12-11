@@ -18,7 +18,7 @@ Se revisaron también las plantillas Mustache que participan en los flujos del m
 ## 2. Escala de severidad
 
 | Valor | Interpretación |
-|---:|---|
+| ---: | --- |
 | 0 | No se identifica un problema de usabilidad en el alcance inspeccionado. |
 | 1 | Problema cosmético; no dificulta completar la tarea. |
 | 2 | Problema menor; puede causar dudas o pasos adicionales. |
@@ -30,7 +30,7 @@ Los valores de la matriz corresponden a la severidad estimada para cada pantalla
 ## 3. Matriz de evaluación
 
 | N.º | Heurística de Nielsen | `index.php` | `course.php` | `marketplace.php` | `listing_edit.php` | `profile.php` | `moderation.php` |
-|---:|---|---:|---:|---:|---:|---:|---:|
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | Visibilidad del estado del sistema | 2 | 2 | 1 | 1 | 1 | 1 |
 | 2 | Correspondencia entre el sistema y el mundo real | 1 | 1 | 1 | 2 | 1 | 2 |
 | 3 | Control y libertad del usuario | 2 | 2 | 1 | 1 | 2 | 3 |
@@ -170,7 +170,7 @@ La interfaz debe ofrecer orientación contextual y documentación accesible cuan
 Los siguientes hallazgos se priorizan por su impacto potencial en tareas centrales y por la evidencia observable en el código inspeccionado.
 
 | Prioridad | Hallazgo y evidencia | Severidad | Propuesta verificable |
-|---:|---|---:|---|
+| ---: | --- | ---: | --- |
 | 1 | **Navegación incompleta en el muro general.** `src/index.php` solicita publicaciones en bloques de 20, pero no muestra navegación anterior/siguiente ni un control de carga adicional, a diferencia de `src/course.php` y `src/templates/wall.mustache`. | 3 | Incorporar paginación o carga adicional en el muro general. Verificar con más de 20 publicaciones que el usuario pueda acceder a todas y regresar a la página anterior sin perder el contexto. |
 | 2 | **Ocultar un reporte sin confirmación previa.** `src/moderation.php` ejecuta `report_service::resolve_and_hide()` al recibir el parámetro `hide` y una clave de sesión válida. | 3 | Mostrar una confirmación que identifique el elemento y permita cancelar. Verificar que cancelar no cambie el estado y confirmar ejecute la acción una sola vez. |
 | 3 | **Publicaciones del perfil sin paginación.** `src/profile.php` recupera las publicaciones del usuario con `get_records_select()`; la variable `$page` se utiliza para seguidores/seguidos, pero no limita la consulta de publicaciones. | 2 | Paginar las publicaciones del perfil. Verificar con más de 20 entradas que se muestren por bloques y que los enlaces de navegación mantengan el usuario consultado. |
