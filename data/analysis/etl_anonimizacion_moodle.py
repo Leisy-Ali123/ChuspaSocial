@@ -24,6 +24,9 @@ COLUMNAS_PII = {
     "private_message_text",
     "texto_privado",
     "mensaje_privado",
+    "phone1",
+    "phone2",
+    "address",
 }
 
 
